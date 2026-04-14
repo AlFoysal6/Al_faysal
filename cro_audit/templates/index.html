@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CRO Audit Tool — Find What's Killing Your Conversions</title>
+
+  <!-- Bootstrap 5 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root { --brand: #40afcc; --brand-dark: #2d8fa8; }
+    * { font-family: 'Open Sans', sans-serif; }
+
+    /* ── Navbar ── */
+    .navbar { background-color: var(--brand) !important; }
+    .navbar-brand, .nav-link { color: #fff !important; font-weight: 600; }
+
+    /* ── Hero ── */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0d1b2a 0%, #1a3a4a 60%, #0d2233 100%);
+      display: flex;
+      align-items: center;
+    }
+    .hero h1 { font-size: 2.6rem; font-weight: 800; color: #fff; line-height: 1.2; }
+    .hero p.lead { color: #cce8f0; font-size: 1.1rem; }
+
+    /* ── Audit card ── */
+    .audit-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+    }
+    .audit-card .form-control {
+      border-right: 0;
+      border-radius: 10px 0 0 10px !important;
+      font-size: 1rem;
+      padding: 0.75rem 1rem;
+    }
+    .audit-card .form-control:focus { border-color: var(--brand); box-shadow: none; }
+    .btn-analyze {
+      background-color: var(--brand);
+      color: #fff;
+      font-weight: 700;
+      border: none;
+      border-radius: 0 10px 10px 0 !important;
+      padding: 0.75rem 1.5rem;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+    .btn-analyze:hover { background-color: var(--brand-dark); color: #fff; }
+
+    /* ── Sample URL pills ── */
+    .sample-pill {
+      display: inline-block;
+      background: #f0f9fc;
+      border: 1px solid #c8e8f2;
+      color: var(--brand-dark);
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: background 0.15s;
+      text-decoration: none;
+    }
+    .sample-pill:hover { background: #d0eff8; color: var(--brand-dark); }
+
+    /* ── Feature tiles ── */
+    .feature-tile {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 1.5rem 1rem;
+      color: #d0eef8;
+      text-align: center;
+    }
+    .feature-tile .bi { font-size: 1.8rem; color: var(--brand); margin-bottom: 0.5rem; }
+    .feature-tile h6 { color: #fff; font-weight: 700; margin-bottom: 0.3rem; }
+
+    /* ── Error alert ── */
+    .error-alert {
+      background: #fff3cd;
+      border-left: 4px solid #dc3545;
+      color: #842029;
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      font-size: 0.9rem;
+    }
+
+    /* ── Loading overlay ── */
+    #loading-overlay {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(13,27,42,0.92);
+      z-index: 9999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+    }
+    #loading-overlay .spinner-border { width: 3.5rem; height: 3.5rem; color: var(--brand); }
+    #loading-overlay p { margin-top: 1rem; font-size: 1.1rem; font-weight: 600; }
+    #loading-overlay small { color: #8cc8d8; }
+
+    /* ── Footer ── */
+    footer { background-color: var(--brand); color: #fff; }
+    footer a { color: rgba(255,255,255,0.8); }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg py-2">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <i class="bi bi-graph-up-arrow me-2"></i>CRO Audit Tool
+    </a>
+    <span class="text-white-50 d-none d-md-inline" style="font-size:0.85rem;">
+      Powered by Claude AI
+    </span>
+  </div>
+</nav>
+
+<!-- Loading Overlay -->
+<div id="loading-overlay">
+  <div class="spinner-border" role="status"></div>
+  <p>Analyzing your landing page…</p>
+  <small>This usually takes 15–30 seconds</small>
+</div>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="container py-5">
+    <div class="row align-items-center g-5">
+
+      <!-- Left: headline -->
+      <div class="col-lg-6">
+        <p class="text-uppercase fw-bold mb-2" style="color:var(--brand);letter-spacing:2px;font-size:0.8rem;">
+          DTC Conversion Audit
+        </p>
+        <h1>Find What's <span style="color:var(--brand);">Killing</span><br>Your Conversions</h1>
+        <p class="lead mt-3">
+          Paste any landing page URL and get an instant, AI-powered CRO report —
+          10 categories scored, specific issues identified, and actionable fixes delivered.
+        </p>
+        <div class="d-flex flex-wrap gap-3 mt-4">
+          <div class="d-flex align-items-center text-white-50" style="font-size:0.85rem;">
+            <i class="bi bi-check-circle-fill text-success me-2"></i>10 CRO categories
+          </div>
+          <div class="d-flex align-items-center text-white-50" style="font-size:0.85rem;">
+            <i class="bi bi-check-circle-fill text-success me-2"></i>AI-powered insights
+          </div>
+          <div class="d-flex align-items-center text-white-50" style="font-size:0.85rem;">
+            <i class="bi bi-check-circle-fill text-success me-2"></i>Actionable fixes
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: audit card -->
+      <div class="col-lg-6">
+        <div class="audit-card">
+          <h5 class="fw-bold mb-1" style="color:#0d1b2a;">Audit Your Landing Page</h5>
+          <p class="text-muted mb-3" style="font-size:0.88rem;">Enter the full URL of the page you want to analyze</p>
+
+          {% if error %}
+          <div class="error-alert mb-3">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>{{ error }}
+          </div>
+          {% endif %}
+
+          <form method="POST" action="/audit" id="audit-form">
+            <div class="input-group mb-2">
+              <input
+                type="text"
+                name="url"
+                id="url-input"
+                class="form-control"
+                placeholder="https://yourstore.com/product"
+                value="{{ request.form.get('url', '') }}"
+                autocomplete="url"
+                required
+              />
+              <button class="btn-analyze" type="submit" id="submit-btn">
+                <i class="bi bi-search me-1"></i>Analyze
+              </button>
+            </div>
+          </form>
+
+          <p class="text-muted mb-1" style="font-size:0.78rem;">Try an example:</p>
+          <div class="d-flex flex-wrap gap-1">
+            <a class="sample-pill" onclick="setUrl('https://bellroy.com/products/slim-sleeve')">Bellroy</a>
+            <a class="sample-pill" onclick="setUrl('https://www.allbirds.com/products/mens-tree-runners')">Allbirds</a>
+            <a class="sample-pill" onclick="setUrl('https://www.gymshark.com/products/gymshark-adapt-animal-seamless-leggings')">Gymshark</a>
+            <a class="sample-pill" onclick="setUrl('https://www.graze.com/')">Graze</a>
+          </div>
+
+          <hr class="my-3" />
+
+          <div class="row g-2 text-center">
+            <div class="col-4">
+              <div style="font-size:1.4rem;font-weight:800;color:var(--brand);">10</div>
+              <div style="font-size:0.72rem;color:#6c757d;">CRO categories</div>
+            </div>
+            <div class="col-4">
+              <div style="font-size:1.4rem;font-weight:800;color:var(--brand);">A–F</div>
+              <div style="font-size:0.72rem;color:#6c757d;">Letter grade</div>
+            </div>
+            <div class="col-4">
+              <div style="font-size:1.4rem;font-weight:800;color:var(--brand);">AI</div>
+              <div style="font-size:0.72rem;color:#6c757d;">Claude-powered</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /row -->
+
+    <!-- Feature tiles -->
+    <div class="row g-3 mt-5">
+      <div class="col-6 col-md-3">
+        <div class="feature-tile">
+          <div><i class="bi bi-speedometer2"></i></div>
+          <h6>Page Speed</h6>
+          <small>Render-blocking assets, lazy load, response time</small>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="feature-tile">
+          <div><i class="bi bi-shield-check"></i></div>
+          <h6>Trust & Proof</h6>
+          <small>Reviews, guarantees, SSL, testimonials</small>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="feature-tile">
+          <div><i class="bi bi-cursor-fill"></i></div>
+          <h6>CTA Optimization</h6>
+          <small>Button copy, placement, color contrast</small>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="feature-tile">
+          <div><i class="bi bi-chat-quote"></i></div>
+          <h6>AI Copywriting</h6>
+          <small>Headline strength, emotional triggers, readability</small>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /container -->
+</section>
+
+<!-- Footer -->
+<footer class="py-3 text-center">
+  <small>
+    CRO Audit Tool &nbsp;·&nbsp; Powered by
+    <a href="https://www.anthropic.com" target="_blank" rel="noopener">Claude AI</a>
+    &nbsp;·&nbsp; Built for DTC Brands
+  </small>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  function setUrl(url) {
+    document.getElementById('url-input').value = url;
+    document.getElementById('url-input').focus();
+  }
+
+  document.getElementById('audit-form').addEventListener('submit', function () {
+    var btn = document.getElementById('submit-btn');
+    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Analyzing…';
+    btn.disabled = true;
+    document.getElementById('loading-overlay').style.display = 'flex';
+  });
+</script>
+</body>
+</html>
