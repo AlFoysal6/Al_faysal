@@ -1,0 +1,462 @@
+{
+  "_readme": [
+    "Tool registry for CRO Revenue Autopilot.",
+    "",
+    "Put YOUR affiliate/partner link in the 'affiliate' field of any tool. When a",
+    "tool is mentioned in a report, scripts/toolkit.py links it to 'affiliate' if",
+    "that field is filled, and falls back to 'url' if it is empty. So you only ever",
+    "edit this one file, and every future audit picks up the change.",
+    "",
+    "Set one with:",
+    "  python3 scripts/toolkit.py set hotjar --affiliate 'https://hotjar.com/?ref=YOURID'",
+    "Check which are still unfilled:",
+    "  python3 scripts/toolkit.py check",
+    "",
+    "The 'url' values are official product homepages. Whether a given tool runs an",
+    "affiliate or partner programme changes over time, so verify before relying on",
+    "one — this file makes no claim either way."
+  ],
+  "disclosure": "Some tool links in this report are affiliate links. If you sign up through one, we may earn a commission at no additional cost to you. Every tool here is recommended on merit and we are happy to suggest alternatives.",
+  "tools": {
+    "ga4": {
+      "name": "Google Analytics 4",
+      "category": "Analytics",
+      "url": "https://analytics.google.com",
+      "affiliate": "",
+      "does": "Sessions, revenue, funnels, device and new/returning splits",
+      "price": "Free"
+    },
+    "posthog": {
+      "name": "PostHog",
+      "category": "Analytics",
+      "url": "https://posthog.com",
+      "affiliate": "",
+      "does": "Product analytics, funnels, session replay, feature flags",
+      "price": "Free tier"
+    },
+    "mixpanel": {
+      "name": "Mixpanel",
+      "category": "Analytics",
+      "url": "https://mixpanel.com",
+      "affiliate": "",
+      "does": "Event-level funnel and retention analysis",
+      "price": "Free tier"
+    },
+    "amplitude": {
+      "name": "Amplitude",
+      "category": "Analytics",
+      "url": "https://amplitude.com",
+      "affiliate": "",
+      "does": "Behavioural cohorts and funnel analysis",
+      "price": "Free tier"
+    },
+    "triplewhale": {
+      "name": "Triple Whale",
+      "category": "Attribution",
+      "url": "https://triplewhale.com",
+      "affiliate": "",
+      "does": "Ecommerce attribution and blended ROAS",
+      "price": "Paid"
+    },
+    "northbeam": {
+      "name": "Northbeam",
+      "category": "Attribution",
+      "url": "https://northbeam.io",
+      "affiliate": "",
+      "does": "Multi-touch attribution for paid media",
+      "price": "Paid"
+    },
+    "polar": {
+      "name": "Polar Analytics",
+      "category": "Attribution",
+      "url": "https://polaranalytics.com",
+      "affiliate": "",
+      "does": "Unified ecommerce dashboards",
+      "price": "Paid"
+    },
+    "clarity": {
+      "name": "Microsoft Clarity",
+      "category": "Heatmaps",
+      "url": "https://clarity.microsoft.com",
+      "affiliate": "",
+      "does": "Heatmaps, recordings, rage and dead click detection",
+      "price": "Free"
+    },
+    "hotjar": {
+      "name": "Hotjar",
+      "category": "Heatmaps",
+      "url": "https://hotjar.com",
+      "affiliate": "",
+      "does": "Heatmaps, recordings, on-site surveys",
+      "price": "Free tier"
+    },
+    "fullstory": {
+      "name": "FullStory",
+      "category": "Heatmaps",
+      "url": "https://fullstory.com",
+      "affiliate": "",
+      "does": "Session replay with frustration signals",
+      "price": "Paid"
+    },
+    "luckyorange": {
+      "name": "Lucky Orange",
+      "category": "Heatmaps",
+      "url": "https://luckyorange.com",
+      "affiliate": "",
+      "does": "Recordings, heatmaps, live chat",
+      "price": "Paid"
+    },
+    "vwo": {
+      "name": "VWO",
+      "category": "Testing",
+      "url": "https://vwo.com",
+      "affiliate": "",
+      "does": "A/B and multivariate testing",
+      "price": "Paid"
+    },
+    "optimizely": {
+      "name": "Optimizely",
+      "category": "Testing",
+      "url": "https://optimizely.com",
+      "affiliate": "",
+      "does": "Enterprise experimentation",
+      "price": "Paid"
+    },
+    "convert": {
+      "name": "Convert Experiences",
+      "category": "Testing",
+      "url": "https://convert.com",
+      "affiliate": "",
+      "does": "A/B testing, privacy-focused",
+      "price": "Paid"
+    },
+    "shoplift": {
+      "name": "Shoplift",
+      "category": "Testing",
+      "url": "https://shoplift.ai",
+      "affiliate": "",
+      "does": "Shopify-native theme and template testing",
+      "price": "Paid"
+    },
+    "intelligems": {
+      "name": "Intelligems",
+      "category": "Testing",
+      "url": "https://intelligems.io",
+      "affiliate": "",
+      "does": "Price, offer and shipping-threshold testing on Shopify",
+      "price": "Paid"
+    },
+    "visually": {
+      "name": "Visually.io",
+      "category": "Testing",
+      "url": "https://visually.io",
+      "affiliate": "",
+      "does": "No-code Shopify experimentation and personalisation",
+      "price": "Paid"
+    },
+    "klaviyo": {
+      "name": "Klaviyo",
+      "category": "Email & SMS",
+      "url": "https://klaviyo.com",
+      "affiliate": "",
+      "does": "Email and SMS flows, popups, segmentation",
+      "price": "Free tier"
+    },
+    "omnisend": {
+      "name": "Omnisend",
+      "category": "Email & SMS",
+      "url": "https://omnisend.com",
+      "affiliate": "",
+      "does": "Email and SMS automation for ecommerce",
+      "price": "Free tier"
+    },
+    "attentive": {
+      "name": "Attentive",
+      "category": "Email & SMS",
+      "url": "https://attentivemobile.com",
+      "affiliate": "",
+      "does": "SMS marketing at scale",
+      "price": "Paid"
+    },
+    "postscript": {
+      "name": "Postscript",
+      "category": "Email & SMS",
+      "url": "https://postscript.io",
+      "affiliate": "",
+      "does": "SMS for Shopify",
+      "price": "Paid"
+    },
+    "justuno": {
+      "name": "Justuno",
+      "category": "Popups",
+      "url": "https://justuno.com",
+      "affiliate": "",
+      "does": "Popups, yes/no flows, on-site targeting",
+      "price": "Paid"
+    },
+    "privy": {
+      "name": "Privy",
+      "category": "Popups",
+      "url": "https://privy.com",
+      "affiliate": "",
+      "does": "Popups and email capture for small stores",
+      "price": "Free tier"
+    },
+    "optimonk": {
+      "name": "OptiMonk",
+      "category": "Popups",
+      "url": "https://optimonk.com",
+      "affiliate": "",
+      "does": "Exit-intent popups and personalisation",
+      "price": "Free tier"
+    },
+    "wisepops": {
+      "name": "Wisepops",
+      "category": "Popups",
+      "url": "https://wisepops.com",
+      "affiliate": "",
+      "does": "Popups and on-site notifications",
+      "price": "Paid"
+    },
+    "rebuy": {
+      "name": "Rebuy",
+      "category": "AOV & Upsells",
+      "url": "https://rebuyengine.com",
+      "affiliate": "",
+      "does": "Personalised cross-sells, bundles, cart upsells",
+      "price": "Paid"
+    },
+    "zipify": {
+      "name": "Zipify OCU",
+      "category": "AOV & Upsells",
+      "url": "https://zipify.com",
+      "affiliate": "",
+      "does": "One-click pre- and post-purchase upsells",
+      "price": "Paid"
+    },
+    "reconvert": {
+      "name": "ReConvert",
+      "category": "AOV & Upsells",
+      "url": "https://reconvert.io",
+      "affiliate": "",
+      "does": "Thank-you page upsells and post-purchase offers",
+      "price": "Paid"
+    },
+    "klarna": {
+      "name": "Klarna",
+      "category": "BNPL",
+      "url": "https://klarna.com",
+      "affiliate": "",
+      "does": "Buy now pay later, with on-site price messaging",
+      "price": "Per transaction"
+    },
+    "affirm": {
+      "name": "Affirm",
+      "category": "BNPL",
+      "url": "https://affirm.com",
+      "affiliate": "",
+      "does": "Instalment financing for higher-ticket carts",
+      "price": "Per transaction"
+    },
+    "afterpay": {
+      "name": "Afterpay",
+      "category": "BNPL",
+      "url": "https://afterpay.com",
+      "affiliate": "",
+      "does": "Pay-in-4 instalments",
+      "price": "Per transaction"
+    },
+    "judgeme": {
+      "name": "Judge.me",
+      "category": "Reviews & UGC",
+      "url": "https://judge.me",
+      "affiliate": "",
+      "does": "Product reviews with photo and video UGC",
+      "price": "Free tier"
+    },
+    "yotpo": {
+      "name": "Yotpo",
+      "category": "Reviews & UGC",
+      "url": "https://yotpo.com",
+      "affiliate": "",
+      "does": "Reviews, UGC, loyalty",
+      "price": "Free tier"
+    },
+    "okendo": {
+      "name": "Okendo",
+      "category": "Reviews & UGC",
+      "url": "https://okendo.io",
+      "affiliate": "",
+      "does": "Reviews with attribute filtering (fit, sizing)",
+      "price": "Paid"
+    },
+    "loox": {
+      "name": "Loox",
+      "category": "Reviews & UGC",
+      "url": "https://loox.app",
+      "affiliate": "",
+      "does": "Photo review collection for Shopify",
+      "price": "Paid"
+    },
+    "stamped": {
+      "name": "Stamped",
+      "category": "Reviews & UGC",
+      "url": "https://stamped.io",
+      "affiliate": "",
+      "does": "Reviews, Q&A and loyalty",
+      "price": "Free tier"
+    },
+    "fairing": {
+      "name": "Fairing",
+      "category": "Surveys",
+      "url": "https://fairing.co",
+      "affiliate": "",
+      "does": "Post-purchase surveys on the thank-you page",
+      "price": "Paid"
+    },
+    "knocommerce": {
+      "name": "KnoCommerce",
+      "category": "Surveys",
+      "url": "https://knocommerce.com",
+      "affiliate": "",
+      "does": "Post-purchase attribution and motivation surveys",
+      "price": "Free tier"
+    },
+    "typeform": {
+      "name": "Typeform",
+      "category": "Surveys",
+      "url": "https://typeform.com",
+      "affiliate": "",
+      "does": "Customer surveys and research forms",
+      "price": "Free tier"
+    },
+    "wynter": {
+      "name": "Wynter",
+      "category": "Surveys",
+      "url": "https://wynter.com",
+      "affiliate": "",
+      "does": "Message testing with a target-audience panel",
+      "price": "Paid"
+    },
+    "gummysearch": {
+      "name": "GummySearch",
+      "category": "Community Research",
+      "url": "https://gummysearch.com",
+      "affiliate": "",
+      "does": "Reddit audience research and pain-point clustering",
+      "price": "Free tier"
+    },
+    "sparktoro": {
+      "name": "SparkToro",
+      "category": "Community Research",
+      "url": "https://sparktoro.com",
+      "affiliate": "",
+      "does": "Finds where an audience actually spends time online",
+      "price": "Free tier"
+    },
+    "f5bot": {
+      "name": "F5Bot",
+      "category": "Community Research",
+      "url": "https://f5bot.com",
+      "affiliate": "",
+      "does": "Free keyword alerts for Reddit and Hacker News",
+      "price": "Free"
+    },
+    "answerthepublic": {
+      "name": "AnswerThePublic",
+      "category": "Community Research",
+      "url": "https://answerthepublic.com",
+      "affiliate": "",
+      "does": "Question-shaped search demand around a topic",
+      "price": "Free tier"
+    },
+    "brand24": {
+      "name": "Brand24",
+      "category": "Community Research",
+      "url": "https://brand24.com",
+      "affiliate": "",
+      "does": "Ongoing social listening and mention alerts",
+      "price": "Paid"
+    },
+    "semrush": {
+      "name": "Semrush",
+      "category": "Competitor",
+      "url": "https://semrush.com",
+      "affiliate": "",
+      "does": "Competitor keywords, traffic and ad research",
+      "price": "Free tier"
+    },
+    "similarweb": {
+      "name": "Similarweb",
+      "category": "Competitor",
+      "url": "https://similarweb.com",
+      "affiliate": "",
+      "does": "Competitor traffic sources and volume estimates",
+      "price": "Free tier"
+    },
+    "metaadlibrary": {
+      "name": "Meta Ad Library",
+      "category": "Competitor",
+      "url": "https://www.facebook.com/ads/library",
+      "affiliate": "",
+      "does": "Every live Meta ad — long-running ads are proven ads",
+      "price": "Free"
+    },
+    "maze": {
+      "name": "Maze",
+      "category": "User Testing",
+      "url": "https://maze.co",
+      "affiliate": "",
+      "does": "Unmoderated usability testing",
+      "price": "Free tier"
+    },
+    "usertesting": {
+      "name": "UserTesting",
+      "category": "User Testing",
+      "url": "https://usertesting.com",
+      "affiliate": "",
+      "does": "Recorded think-aloud sessions with recruited users",
+      "price": "Paid"
+    },
+    "userbrain": {
+      "name": "Userbrain",
+      "category": "User Testing",
+      "url": "https://userbrain.com",
+      "affiliate": "",
+      "does": "Low-cost recurring usability tests",
+      "price": "Paid"
+    },
+    "pagespeed": {
+      "name": "PageSpeed Insights",
+      "category": "Performance",
+      "url": "https://pagespeed.web.dev",
+      "affiliate": "",
+      "does": "Core Web Vitals and field data",
+      "price": "Free"
+    },
+    "gtmetrix": {
+      "name": "GTmetrix",
+      "category": "Performance",
+      "url": "https://gtmetrix.com",
+      "affiliate": "",
+      "does": "Waterfall analysis and load diagnostics",
+      "price": "Free tier"
+    },
+    "gorgias": {
+      "name": "Gorgias",
+      "category": "Support",
+      "url": "https://gorgias.com",
+      "affiliate": "",
+      "does": "Ecommerce helpdesk — source of pre-purchase questions",
+      "price": "Paid"
+    },
+    "zendesk": {
+      "name": "Zendesk",
+      "category": "Support",
+      "url": "https://zendesk.com",
+      "affiliate": "",
+      "does": "Support ticketing and macros",
+      "price": "Paid"
+    }
+  }
+}

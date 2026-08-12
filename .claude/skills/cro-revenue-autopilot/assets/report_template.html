@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRO Revenue Autopilot — {{BRAND}}</title>
+<!--
+  Client-facing report shell for CRO Revenue Autopilot.
+
+  How to use: replace the {{PLACEHOLDERS}} and drop your rendered sections into the
+  <main> below. Everything is inline — no external requests — so it can be emailed
+  as a single file or printed to PDF (Cmd/Ctrl+P) without anything breaking.
+
+  Placeholders:
+    {{BRAND}} {{SITE_URL}} {{DATE}} {{AGENCY}}
+    {{SCORE_TOTAL}} and {{SCORE_OFFER}} {{SCORE_UVP}} {{SCORE_COPY}}
+    {{SCORE_CREATIVE}} {{SCORE_UIUX}}  (integers 0-10)
+    {{HEADLINE_OPPORTUNITY}} {{HEADLINE_WEAKNESS}} {{HEADLINE_AOV}}
+
+  The scorecard bars read their width from the data-score attribute, so you only
+  need to set the number in one place per pillar.
+-->
+<style>
+  :root{
+    --bg:#ffffff; --surface:#f7f8fa; --line:#e3e6ec;
+    --ink:#14161a; --ink-2:#4a5160; --ink-3:#767e8f;
+    --accent:#1f5fd0; --accent-soft:#e8effb;
+    --good:#1c7c54; --warn:#9a6700; --bad:#b3261e;
+    --radius:10px;
+    --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#0f1115; --surface:#171a20; --line:#282d37;
+      --ink:#f2f4f8; --ink-2:#b9c0cd; --ink-3:#8b93a3;
+      --accent:#6ea8ff; --accent-soft:#1b2739;
+      --good:#5ec98f; --warn:#e0b354; --bad:#ff8b80;
+    }
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:var(--font); font-size:16px; line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:860px; margin:0 auto; padding:0 24px 96px}
+
+  header.masthead{
+    border-bottom:1px solid var(--line); padding:56px 0 32px; margin-bottom:44px;
+  }
+  .eyebrow{
+    font-size:12px; letter-spacing:.13em; text-transform:uppercase;
+    color:var(--accent); font-weight:650; margin:0 0 14px;
+  }
+  h1{font-size:2.05rem; line-height:1.2; margin:0 0 10px; letter-spacing:-.02em}
+  .sub{color:var(--ink-2); margin:0; font-size:1.02rem}
+  .sub a{color:var(--accent); text-decoration:none}
+  .meta{
+    margin-top:22px; display:flex; flex-wrap:wrap; gap:8px 28px;
+    font-size:13px; color:var(--ink-3);
+  }
+
+  h2{
+    font-size:1.4rem; letter-spacing:-.015em; margin:56px 0 6px;
+    padding-top:26px; border-top:1px solid var(--line);
+  }
+  h2:first-of-type{border-top:none; padding-top:0}
+  h2 .num{color:var(--ink-3); font-weight:600; margin-right:10px}
+  h3{font-size:1.06rem; margin:32px 0 8px; letter-spacing:-.01em}
+  h4{font-size:.95rem; margin:22px 0 6px; color:var(--ink-2)}
+  p{margin:0 0 14px}
+
+  /* Headline cards — the three numbers a client reads first */
+  .cards{display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(216px,1fr)); margin:26px 0 8px}
+  .card{
+    background:var(--surface); border:1px solid var(--line);
+    border-radius:var(--radius); padding:18px 18px 16px;
+  }
+  .card .label{
+    font-size:11px; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--ink-3); font-weight:650; margin:0 0 8px;
+  }
+  .card .value{font-size:1.16rem; font-weight:640; line-height:1.35; margin:0; letter-spacing:-.01em}
+  .card.accent{border-left:3px solid var(--accent)}
+
+  /* Scorecard */
+  .score-hero{
+    display:flex; align-items:baseline; gap:14px;
+    margin:26px 0 22px; padding:20px 22px;
+    background:var(--accent-soft); border-radius:var(--radius);
+  }
+  .score-hero .big{font-size:2.6rem; font-weight:700; letter-spacing:-.03em; line-height:1}
+  .score-hero .of{color:var(--ink-2); font-size:1rem}
+  .pillars{display:grid; gap:13px; margin:22px 0 8px}
+  .pillar{display:grid; grid-template-columns:118px 1fr 44px; align-items:center; gap:14px}
+  .pillar .name{font-size:.9rem; color:var(--ink-2); font-weight:560}
+  .pillar .track{height:9px; background:var(--surface); border:1px solid var(--line); border-radius:99px; overflow:hidden}
+  .pillar .fill{height:100%; background:var(--accent); border-radius:99px}
+  .pillar .n{font-size:.86rem; color:var(--ink-2); text-align:right; font-variant-numeric:tabular-nums}
+  .pillar[data-band="low"] .fill{background:var(--bad)}
+  .pillar[data-band="mid"] .fill{background:var(--warn)}
+  .pillar[data-band="high"] .fill{background:var(--good)}
+
+  /* Evidence tags */
+  .tag{
+    display:inline-block; font-size:10.5px; font-weight:680; letter-spacing:.07em;
+    text-transform:uppercase; padding:2px 7px; border-radius:4px;
+    vertical-align:2px; margin-right:7px; white-space:nowrap;
+  }
+  .tag.observed{background:rgba(28,124,84,.13); color:var(--good)}
+  .tag.inferred{background:rgba(154,103,0,.15); color:var(--warn)}
+  .tag.assumed{background:var(--surface); color:var(--ink-3); border:1px solid var(--line)}
+  .tag.gator{background:var(--accent-soft); color:var(--accent)}
+  .tag.judge{background:rgba(179,38,30,.11); color:var(--bad)}
+
+  blockquote.evidence{
+    margin:14px 0; padding:12px 16px; background:var(--surface);
+    border-left:3px solid var(--line); border-radius:0 6px 6px 0;
+    font-size:.93rem; color:var(--ink-2);
+  }
+  blockquote.evidence cite{display:block; margin-top:6px; font-size:.8rem; color:var(--ink-3); font-style:normal}
+
+  table{width:100%; border-collapse:collapse; margin:20px 0; font-size:.9rem}
+  th,td{text-align:left; padding:9px 11px; border-bottom:1px solid var(--line); vertical-align:top}
+  th{
+    font-size:11px; letter-spacing:.07em; text-transform:uppercase;
+    color:var(--ink-3); font-weight:670; border-bottom:1.5px solid var(--line);
+  }
+  td.num,th.num{text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap}
+  tbody tr:hover{background:var(--surface)}
+
+  .callout{
+    border:1px solid var(--line); border-left:3px solid var(--accent);
+    background:var(--surface); border-radius:0 var(--radius) var(--radius) 0;
+    padding:15px 18px; margin:22px 0;
+  }
+  .callout.risk{border-left-color:var(--bad)}
+  .callout p:last-child{margin-bottom:0}
+  .callout .k{font-weight:660; display:block; margin-bottom:4px; font-size:.92rem}
+
+  ol,ul{margin:0 0 16px; padding-left:22px}
+  li{margin-bottom:7px}
+  code{
+    background:var(--surface); border:1px solid var(--line); border-radius:4px;
+    padding:1px 5px; font-size:.87em;
+  }
+  hr{border:none; border-top:1px solid var(--line); margin:40px 0}
+
+  footer{
+    margin-top:64px; padding-top:22px; border-top:1px solid var(--line);
+    color:var(--ink-3); font-size:12.5px;
+  }
+
+  @media print{
+    :root{--bg:#fff;--surface:#f6f7f9;--ink:#000;--ink-2:#333;--line:#ccc}
+    body{font-size:11.5pt}
+    .wrap{max-width:none;padding:0}
+    h2{break-after:avoid; page-break-after:avoid}
+    table,.card,.callout{break-inside:avoid; page-break-inside:avoid}
+    a{color:inherit; text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">CRO Revenue Autopilot</p>
+  <h1>{{BRAND}} — Conversion &amp; Revenue Audit</h1>
+  <p class="sub"><a href="{{SITE_URL}}">{{SITE_URL}}</a></p>
+  <div class="meta">
+    <span>{{DATE}}</span>
+    <span>Prepared by {{AGENCY}}</span>
+    <span>Primary metric: Revenue Per Session</span>
+  </div>
+</header>
+
+<main>
+
+  <h2><span class="num">1</span>Executive Summary</h2>
+
+  <div class="cards">
+    <div class="card accent">
+      <p class="label">Biggest revenue opportunity</p>
+      <p class="value">{{HEADLINE_OPPORTUNITY}}</p>
+    </div>
+    <div class="card">
+      <p class="label">Biggest conversion weakness</p>
+      <p class="value">{{HEADLINE_WEAKNESS}}</p>
+    </div>
+    <div class="card">
+      <p class="label">Biggest AOV opportunity</p>
+      <p class="value">{{HEADLINE_AOV}}</p>
+    </div>
+  </div>
+
+  <!-- One honest paragraph on the state of the site. Not flattery, not doom. -->
+  <p>{{SUMMARY_PARAGRAPH}}</p>
+
+  <h3>Top 5 recommended actions</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>#</th><th>Action</th><th>Serves</th><th>Effort</th>
+        <th class="num">Est. monthly impact</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Repeat per action. Rank by value per effort, not by ICE alone. -->
+      <tr>
+        <td class="num">1</td>
+        <td>{{ACTION}}</td>
+        <td><span class="tag judge">Judge</span></td>
+        <td>Low</td>
+        <td class="num">{{IMPACT}}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2><span class="num">2</span>Five Pillars Scorecard</h2>
+
+  <div class="score-hero">
+    <span class="big">{{SCORE_TOTAL}}</span>
+    <span class="of">out of 50</span>
+  </div>
+
+  <!-- Set data-score (0-10) and data-band (low <5 / mid 5-6 / high 7+). -->
+  <div class="pillars">
+    <div class="pillar" data-band="low">
+      <span class="name">Offer</span>
+      <span class="track"><span class="fill" data-score="{{SCORE_OFFER}}"></span></span>
+      <span class="n">{{SCORE_OFFER}}/10</span>
+    </div>
+    <div class="pillar" data-band="low">
+      <span class="name">UVP</span>
+      <span class="track"><span class="fill" data-score="{{SCORE_UVP}}"></span></span>
+      <span class="n">{{SCORE_UVP}}/10</span>
+    </div>
+    <div class="pillar" data-band="mid">
+      <span class="name">Copywriting</span>
+      <span class="track"><span class="fill" data-score="{{SCORE_COPY}}"></span></span>
+      <span class="n">{{SCORE_COPY}}/10</span>
+    </div>
+    <div class="pillar" data-band="high">
+      <span class="name">Creative</span>
+      <span class="track"><span class="fill" data-score="{{SCORE_CREATIVE}}"></span></span>
+      <span class="n">{{SCORE_CREATIVE}}/10</span>
+    </div>
+    <div class="pillar" data-band="low">
+      <span class="name">UI / UX</span>
+      <span class="track"><span class="fill" data-score="{{SCORE_UIUX}}"></span></span>
+      <span class="n">{{SCORE_UIUX}}/10</span>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr><th>Pillar</th><th class="num">Score</th><th>Evidence</th><th>Highest-value fix</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Offer</td>
+        <td class="num">{{SCORE_OFFER}}/10</td>
+        <td><span class="tag observed">Observed</span>{{EVIDENCE}}</td>
+        <td>{{FIX}}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <blockquote class="evidence">
+    “{{VERBATIM_QUOTE_FROM_SITE}}”
+    <cite>{{PAGE}} — {{LOCATION_ON_PAGE}}</cite>
+  </blockquote>
+
+  <h2><span class="num">3</span>Customer Research &amp; BDF Plan</h2>
+  <!-- Avatars, dream outcomes, survey questions, user-testing script,
+       competitor matrix, data checklist, heatmap plan. -->
+  {{SECTION_3}}
+
+  <h2><span class="num">4</span>Offer Stack &amp; AOV Plan</h2>
+
+  <div class="callout risk">
+    <span class="k">Profit check</span>
+    <p>{{PROFIT_WARNING_OR_CONFIRMATION}}</p>
+  </div>
+
+  {{SECTION_4}}
+
+  <h2><span class="num">5</span>Landing Page &amp; Copy Package</h2>
+  {{SECTION_5}}
+
+  <h2><span class="num">6</span>Creative Shot List</h2>
+  <table>
+    <thead>
+      <tr><th>Shot</th><th>What's in frame</th><th>Placement</th><th>Objection / desire served</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Hero</td><td>{{X}}</td><td>{{X}}</td><td>{{X}}</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="num">7</span>90-Day ICE Testing Roadmap</h2>
+
+  <h3>Days 1–30 — Quick wins</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>#</th><th>Test</th><th>Quadrant</th><th>Primary metric</th>
+        <th class="num">I</th><th class="num">C</th><th class="num">E</th>
+        <th class="num">ICE</th><th class="num">Est. monthly</th><th>Runnable?</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="num">1</td><td>{{TEST}}</td><td>First-Time Mobile</td><td>RPS</td>
+        <td class="num">8</td><td class="num">8</td><td class="num">2</td>
+        <td class="num">32.0</td><td class="num">{{$}}</td><td>Ship, don't test</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Days 31–60 — Strategic tests</h3>
+  {{PHASE_2_TABLE}}
+
+  <h3>Days 61–90 — Revenue optimisation</h3>
+  {{PHASE_3_TABLE}}
+
+  <div class="callout">
+    <span class="k">What we still don't know</span>
+    <p>{{OPEN_QUESTIONS}}</p>
+  </div>
+
+</main>
+
+<footer>
+  <p>
+    Findings tagged <span class="tag observed">Observed</span> were quoted directly
+    from the live site or from client data.
+    <span class="tag inferred">Inferred</span> findings are reasoned from partial
+    evidence and category norms.
+    <span class="tag assumed">Assumed</span> figures are placeholders pending client
+    data and should be treated as directional.
+  </p>
+  <p>Prepared by {{AGENCY}} · {{DATE}} · Primary metric: Revenue Per Session and profit, not conversion rate.</p>
+</footer>
+
+</div>
+
+<script>
+  // Bars read their own width from data-score so the number lives in one place.
+  document.querySelectorAll('.pillar .fill').forEach(function (el) {
+    var s = parseFloat(el.getAttribute('data-score'));
+    if (!isNaN(s)) {
+      el.style.width = Math.max(0, Math.min(10, s)) * 10 + '%';
+      var p = el.closest('.pillar');
+      if (p && !p.getAttribute('data-band')) {
+        p.setAttribute('data-band', s < 5 ? 'low' : s < 7 ? 'mid' : 'high');
+      }
+    }
+  });
+</script>
+</body>
+</html>
